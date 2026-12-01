@@ -190,6 +190,8 @@
   .gcal.sent { opacity: .9; color: var(--coral); }
   .gcal:focus-visible { outline: 2px dashed var(--coral); outline-offset: 2px; }
   @media (hover: none) { .gcal { opacity: .4; } .gcal.sent { opacity: .9; } }
+  /* finished tasks don't need sending to the calendar; keep the space so the × stays aligned */
+  .row.done .gcal { visibility: hidden; }
 
   .new-task {
     flex: 1; min-width: 0;
