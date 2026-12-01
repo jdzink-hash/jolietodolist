@@ -179,6 +179,18 @@
   .del:hover { opacity: 1; color: var(--terracotta); }
   @media (hover: none) { .del { opacity: .4; } }
 
+  .gcal {
+    flex: none; display: grid; place-items: center;
+    width: 26px; height: 26px; color: var(--ink);
+    opacity: 0; transition: opacity .15s, color .15s;
+  }
+  .gcal svg { width: 19px; height: 19px; }
+  .row:hover .gcal, .gcal:focus-visible { opacity: .55; }
+  .gcal:hover { opacity: 1; color: var(--terracotta); }
+  .gcal.sent { opacity: .9; color: var(--coral); }
+  .gcal:focus-visible { outline: 2px dashed var(--coral); outline-offset: 2px; }
+  @media (hover: none) { .gcal { opacity: .4; } .gcal.sent { opacity: .9; } }
+
   .new-task {
     flex: 1; min-width: 0;
     font-family: var(--hand); font-size: 25px; color: var(--ink);
@@ -306,6 +318,14 @@
       save();
     }
   }
+  // Google Calendar "create event" link: an all-day event on the given day.
+  const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const gcalUrl = (text, day) => {
+    const next = new Date(day); next.setDate(day.getDate() + 1);
+    const p = new URLSearchParams({ action: "TEMPLATE", text, dates: `${ymd(day)}/${ymd(next)}`, details: "From my Things to Do list" });
+    return "https://calendar.google.com/calendar/render?" + p.toString();
+  };
+  const CAL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5c0-1 .8-1.6 1.7-1.6l11.8-.2c1 0 1.6.7 1.6 1.6l.2 11.6c0 1-.7 1.7-1.6 1.7l-12 .1c-.9 0-1.6-.7-1.6-1.6Z"/><path d="M4.7 10h14.8M8.5 3v3.4M15.6 3v3.4"/><path d="M12 12.6v4.4M9.8 14.8h4.4"/></svg>`;
   const fromLabel = k => {
     const [y, m, d] = k.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -359,7 +379,8 @@
       const li = document.createElement("li");
       li.className = "row" + (t.done ? " done" : "") + (t.id === freshId ? " fresh" : "");
       const id = "c-" + t.id;
-      li.innerHTML = `<input type="checkbox" class="check" id="${id}" ${t.done ? "checked" : ""}><label class="text" for="${id}"></label><button class="del" aria-label="Delete task">×</button>`;
+      li.innerHTML = `<input type="checkbox" class="check" id="${id}" ${t.done ? "checked" : ""}><label class="text" for="${id}"></label><a class="gcal${t.gcal ? " sent" : ""}" target="_blank" rel="noopener" href="${gcalUrl(t.text, selected)}" aria-label="${t.gcal ? "Added to Google Calendar — add again" : "Add to Google Calendar"}" title="${t.gcal ? "Added to Google Calendar" : "Add to Google Calendar"}">${CAL_ICON}</a><button class="del" aria-label="Delete task">×</button>`;
+      li.querySelector(".gcal").addEventListener("click", () => { t.gcal = true; save(); setTimeout(render, 0); });
       li.querySelector(".text").textContent = t.text;
       if (t.from && t.from !== key(selected)) {
         const note = document.createElement("span");
