@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things to Do</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Caveat:wght@400;600&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f1ea;
+    --desk: #efe6d8;
+    --ink: #3b2a20;
+    --ink-soft: #3b2a2099;
+    --coral: #e2725b;
+    --terracotta: #c9573f;
+    --mustard: #e3b04b;
+    --sage: #8fae8b;
+    --green: #6f9a7a;
+    --blush: #f2b5a5;
+    --sky: #a9c6cf;
+    --tan: #d8b48a;
+    --script: "Homemade Apple", "Brush Script MT", cursive;
+    --hand: "Caveat", "Bradley Hand", cursive;
+    --label: "Josefin Sans", "Avenir Next", sans-serif;
+    --line: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'><path d='M2 5 C120 3 240 6.5 360 4.5 S540 3.4 598 5' fill='none' stroke='%233b2a20' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
+    --line2: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'><path d='M3 4 C150 6 260 3 400 5 S560 6 597 4' fill='none' stroke='%233b2a20' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--desk);
+    color: var(--ink);
+    font-family: var(--hand);
+    display: flex; justify-content: center;
+    padding: 36px 16px 56px;
+  }
+
+  /* ---------- the notepad sheet ---------- */
+  .sheet {
+    position: relative;
+    width: 100%; max-width: 1120px;
+    min-height: 1300px;
+    background: var(--paper);
+    padding: 190px 150px 220px;
+    box-shadow: 0 1px 0 #fff inset, 0 2px 0 #e4e0d4, 0 4px 0 var(--paper), 0 5px 0 #ddd8ca, 0 24px 44px -18px #5a432c40;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  /* illustrations cropped from the inspiration notepad */
+  .art { position: absolute; inset: 0; pointer-events: none; }
+  .d { position: absolute; height: auto; user-select: none; }
+  .d-guards   { top: 0; left: 0; width: 228px; }
+  .d-tulips   { top: 0; left: 192px; width: 48px; }
+  .d-palace   { top: 0; left: 32%; width: 236px; }
+  .d-camel    { top: 0; right: 24%; width: 183px; }
+  .d-flower   { top: 0; right: 0; width: 52px; }
+  .d-pyramids { top: 76px; right: 0; width: 184px; }
+  .d-burst    { top: 236px; right: 44px; width: 78px; }
+  .d-houses   { top: 262px; left: 0; width: 87px; }
+  .d-bike     { top: 380px; left: 0; width: 78px; }
+  .d-icecream { top: 505px; left: 36px; width: 45px; }
+  .d-eiffel   { top: 530px; left: 0; width: 81px; }
+  .d-tulip    { top: 690px; left: 44px; width: 35px; }
+  .d-arch     { top: 900px; left: 0; width: 74px; }
+  .d-trees    { top: 1010px; left: 0; width: 80px; }
+  .d-pagoda   { top: 450px; right: 0; width: 96px; }
+  .d-liberty  { top: 600px; right: 0; width: 81px; }
+  .d-temple   { bottom: 0; left: 0; width: 157px; }
+  .d-opera    { bottom: 10px; left: 22%; width: 280px; }
+  .d-taxi     { bottom: 0; right: 18%; width: 248px; }
+
+  header { text-align: center; margin-bottom: 34px; }
+  h1 {
+    margin: 0;
+    font-family: var(--script); font-weight: 400;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.3;
+    transform: rotate(-2deg);
+  }
+  .tagline { font-family: var(--label); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
+
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* ---------- calendar ---------- */
+  .cal-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .cal-top h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 28px; line-height: 1.6; }
+  .cal-top h2 small { font-family: var(--label); font-size: 12px; letter-spacing: .2em; color: var(--ink-soft); margin-left: 6px; }
+  .arrows { display: flex; gap: 2px; }
+  .arrow {
+    font-family: var(--hand); font-size: 30px; line-height: 1;
+    background: none; border: 0; color: var(--ink); cursor: pointer;
+    padding: 2px 8px; border-radius: 40% 55% 45% 60%;
+  }
+  .arrow:hover { background: #e3b04b33; }
+  button:focus-visible, input:focus-visible { outline: 2px dashed var(--coral); outline-offset: 3px; }
+
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; }
+  .dow { font-family: var(--label); font-size: 10.5px; letter-spacing: .18em; text-align: center; color: var(--terracotta); padding: 4px 0 10px; }
+  .day {
+    position: relative;
+    aspect-ratio: 1;
+    background: none; border: 0; cursor: pointer;
+    font-family: var(--hand); font-size: 24px; font-weight: 600; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .day .num { position: relative; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 48% 56% 44% 58% / 55% 45% 58% 46%; transition: background .15s; }
+  .day:hover .num { background: #e3b04b2e; }
+  .day.other { color: #3b2a2052; }
+  .day.selected .num { background: var(--mustard); transform: rotate(-4deg); }
+  .day.today::before {
+    content: ""; position: absolute; inset: 6% 2%; z-index: 2; pointer-events: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'><path d='M40 6 C22 1 5 12 6 26 C7 41 30 47 45 40 C58 33 57 13 38 7 C33 5 27 6 24 8' fill='none' stroke='%23e2725b' stroke-width='2.6' stroke-linecap='round'/></svg>") center/contain no-repeat;
+  }
+  .dots { display: flex; gap: 3px; height: 7px; margin-top: -2px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
+  .dots i.done { background: var(--sage); }
+
+  .month-note { margin-top: 18px; font-size: 22px; color: var(--ink-soft); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .link-btn { font-family: var(--label); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; background: none; border: 0; border-bottom: 1.5px solid var(--coral); color: var(--ink); cursor: pointer; padding: 2px 0; }
+
+  /* ---------- the list ---------- */
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .list-head h2 { margin: 0; font-family: var(--script); font-weight: 400; font-size: 28px; line-height: 1.6; }
+  .list-head .date { font-family: var(--label); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+  .tally { font-size: 22px; color: var(--terracotta); white-space: nowrap; }
+
+  .lines { list-style: none; margin: 0; padding: 0; }
+  .row {
+    display: flex; align-items: center; gap: 16px;
+    min-height: 50px;
+    padding: 6px 2px 4px 2px;
+    background: var(--line) left bottom / 100% 8px no-repeat;
+  }
+  .row:nth-child(even) { background-image: var(--line2); }
+
+  .check {
+    appearance: none; -webkit-appearance: none; margin: 0; flex: none;
+    position: relative;
+    width: 19px; height: 19px;
+    border: 2.2px solid var(--ink);
+    border-radius: 4px 6px 3px 5px / 5px 3px 6px 4px;
+    background: transparent; cursor: pointer;
+  }
+  .row:nth-child(3n) .check { transform: rotate(-4deg); }
+  .row:nth-child(3n+1) .check { transform: rotate(3deg); }
+  .check::after {
+    content: ""; position: absolute; left: -3px; top: -11px; width: 28px; height: 28px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3 13 C6 15 8 17 9.5 21 C13 12 17 6 23 1' stroke='%23e2725b' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/contain no-repeat;
+    transform: scale(0); transform-origin: 30% 80%;
+    transition: transform .18s cubic-bezier(.3,1.6,.5,1);
+  }
+  .check:checked::after { transform: scale(1); }
+  .check.blank { opacity: .35; cursor: default; }
+
+  .text { flex: 1; min-width: 0; font-size: 25px; line-height: 1.15; overflow-wrap: anywhere; cursor: pointer; }
+  .carried {
+    display: inline-block; margin-left: 10px;
+    font-family: var(--label); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--terracotta); text-decoration: none; vertical-align: middle;
+    border: 1.2px solid #c9573f80; border-radius: 10px 12px 9px 13px; padding: 2px 7px 1px;
+  }
+  .row.done .text { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+
+  .del {
+    flex: none; background: none; border: 0; cursor: pointer;
+    font-family: var(--hand); font-size: 26px; line-height: 1; color: var(--ink);
+    opacity: 0; padding: 0 4px; transition: opacity .15s;
+  }
+  .row:hover .del, .del:focus-visible { opacity: .55; }
+  .del:hover { opacity: 1; color: var(--terracotta); }
+  @media (hover: none) { .del { opacity: .4; } }
+
+  .new-task {
+    flex: 1; min-width: 0;
+    font-family: var(--hand); font-size: 25px; color: var(--ink);
+    background: transparent; border: 0; padding: 0;
+  }
+  .new-task::placeholder { color: #3b2a2066; }
+  .new-task:focus { outline: none; }
+  .row.input-row:focus-within { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'><path d='M2 5 C120 3 240 6.5 360 4.5 S540 3.4 598 5' fill='none' stroke='%23e2725b' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>"); }
+  .hint { font-family: var(--label); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); opacity: 0; transition: opacity .15s; white-space: nowrap; }
+  .input-row:focus-within .hint { opacity: 1; }
+
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } }
+  .row.fresh .text { animation: pop .25s ease-out; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 920px) {
+    .spread { grid-template-columns: 1fr; gap: 44px; }
+    .sheet { padding: 170px 24px 170px; min-height: 0; }
+    .d-houses, .d-bike, .d-icecream, .d-eiffel, .d-tulip, .d-arch, .d-trees,
+    .d-pagoda, .d-liberty, .d-burst, .d-tulips { display: none; }
+    .d-guards { width: 130px; }
+    .d-palace { width: 150px; left: 30%; }
+    .d-camel { width: 120px; right: 14%; }
+    .d-flower { width: 38px; }
+    .d-pyramids { width: 100px; top: 60px; }
+    .d-temple { width: 100px; }
+    .d-opera { width: 170px; left: 24%; }
+    .d-taxi { width: 150px; right: 0; }
+  }
+  @media (max-width: 560px) {
+    .sheet { padding-top: 150px; }
+    .d-palace, .d-opera { display: none; }
+    .d-guards { width: 110px; }
+    .d-camel { right: 26%; width: 100px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <div class="art" aria-hidden="true">
+    <img class="d d-guards"   src="images/guards.png" alt="">
+    <img class="d d-tulips"   src="images/tulips.png" alt="">
+    <img class="d d-palace"   src="images/palace.png" alt="">
+    <img class="d d-camel"    src="images/camel.png" alt="">
+    <img class="d d-flower"   src="images/flower.png" alt="">
+    <img class="d d-pyramids" src="images/pyramids.png" alt="">
+    <img class="d d-burst"    src="images/burst.png" alt="">
+    <img class="d d-houses"   src="images/houses.png" alt="">
+    <img class="d d-bike"     src="images/bike.png" alt="">
+    <img class="d d-icecream" src="images/icecream.png" alt="">
+    <img class="d d-eiffel"   src="images/eiffel.png" alt="">
+    <img class="d d-tulip"    src="images/tulip.png" alt="">
+    <img class="d d-arch"     src="images/arch.png" alt="">
+    <img class="d d-trees"    src="images/trees.png" alt="">
+    <img class="d d-pagoda"   src="images/pagoda.png" alt="">
+    <img class="d d-liberty"  src="images/liberty.png" alt="">
+    <img class="d d-temple"   src="images/temple.png" alt="">
+    <img class="d d-opera"    src="images/opera.png" alt="">
+    <img class="d d-taxi"     src="images/taxi.png" alt="">
+  </div>
+
+  <header>
+    <h1>Things to Do</h1>
+  </header>
+
+  <div class="spread">
+    <section aria-label="Calendar">
+      <div class="cal-top">
+        <h2 id="monthLabel"></h2>
+        <div class="arrows">
+          <button class="arrow" id="prev" aria-label="Previous month">←</button>
+          <button class="arrow" id="next" aria-label="Next month">→</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="month-note">
+        <span id="monthStat"></span>
+        <button class="link-btn" id="todayBtn">Back to today</button>
+      </div>
+    </section>
+
+    <section aria-label="Tasks for selected day">
+      <div class="list-head">
+        <div>
+          <h2 id="dayName"></h2>
+          <div class="date" id="dayDate"></div>
+        </div>
+        <div class="tally" id="tally"></div>
+      </div>
+      <ul class="lines" id="lines"></ul>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const STORE = "jolie-todo-planner-v1";
+  const MIN_LINES = 14;
+  let data;
+  try { data = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { data = {}; }
+  const save = () => localStorage.setItem(STORE, JSON.stringify(data));
+
+  const pad = n => String(n).padStart(2, "0");
+  const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const startOfDay = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  let today = startOfDay();
+  let selected = new Date(today);
+
+  // Move unfinished tasks from any earlier day onto today. Finished tasks stay where they were.
+  function rollOver() {
+    const tk = key(today);
+    const moved = [];
+    Object.keys(data).filter(k => k < tk).sort().forEach(k => {
+      const keep = data[k].filter(t => t.done);
+      const move = data[k].filter(t => !t.done);
+      if (!move.length) return;
+      move.forEach(t => { t.from ||= k; });
+      moved.push(...move);
+      if (keep.length) data[k] = keep; else delete data[k];
+    });
+    if (moved.length) {
+      data[tk] = [...moved, ...(data[tk] || [])];
+      save();
+    }
+  }
+  const fromLabel = k => {
+    const [y, m, d] = k.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  };
+  rollOver();
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let freshId = null;
+
+  const $ = id => document.getElementById(id);
+
+  function renderCalendar() {
+    $("monthLabel").innerHTML = `${view.toLocaleDateString(undefined, { month: "long" })}<small>${view.getFullYear()}</small>`;
+    const grid = $("grid");
+    grid.innerHTML = "";
+    ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(d => {
+      const el = document.createElement("div"); el.className = "dow"; el.textContent = d.toUpperCase(); grid.appendChild(el);
+    });
+    const firstDow = (view.getDay() + 6) % 7;
+    const start = new Date(view); start.setDate(1 - firstDow);
+    let total = 0, done = 0;
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      if (i >= 35 && d.getMonth() !== view.getMonth()) break;
+      const items = data[key(d)] || [];
+      const inMonth = d.getMonth() === view.getMonth();
+      if (inMonth) { total += items.length; done += items.filter(t => t.done).length; }
+      const b = document.createElement("button");
+      b.className = "day" + (inMonth ? "" : " other") + (+d === +today ? " today" : "") + (+d === +selected ? " selected" : "");
+      b.setAttribute("aria-label", `${d.toDateString()}, ${items.length} task${items.length === 1 ? "" : "s"}`);
+      if (+d === +selected) b.setAttribute("aria-current", "date");
+      b.innerHTML = `<span class="num">${d.getDate()}</span><span class="dots">${items.slice(0, 4).map(t => `<i class="${t.done ? "done" : ""}"></i>`).join("")}</span>`;
+      b.onclick = () => {
+        selected = d;
+        if (!inMonth) view = new Date(d.getFullYear(), d.getMonth(), 1);
+        render();
+      };
+      grid.appendChild(b);
+    }
+    $("monthStat").textContent = total ? `${done} of ${total} done this month` : "nothing planned yet";
+  }
+
+  function renderList() {
+    $("dayName").textContent = selected.toLocaleDateString(undefined, { weekday: "long" });
+    $("dayDate").textContent = selected.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+    const items = data[key(selected)] || [];
+    $("tally").textContent = items.length ? `${items.filter(t => t.done).length} / ${items.length} done` : "";
+
+    const ul = $("lines");
+    ul.innerHTML = "";
+    items.forEach(t => {
+      const li = document.createElement("li");
+      li.className = "row" + (t.done ? " done" : "") + (t.id === freshId ? " fresh" : "");
+      const id = "c-" + t.id;
+      li.innerHTML = `<input type="checkbox" class="check" id="${id}" ${t.done ? "checked" : ""}><label class="text" for="${id}"></label><button class="del" aria-label="Delete task">×</button>`;
+      li.querySelector(".text").textContent = t.text;
+      if (t.from && t.from !== key(selected)) {
+        const note = document.createElement("span");
+        note.className = "carried";
+        note.textContent = `↪ from ${fromLabel(t.from)}`;
+        li.querySelector(".text").appendChild(note);
+      }
+      li.querySelector(".check").onchange = e => { t.done = e.target.checked; save(); render(); $(id)?.focus(); };
+      li.querySelector(".del").onclick = () => {
+        const k = key(selected);
+        data[k] = data[k].filter(x => x.id !== t.id);
+        if (!data[k].length) delete data[k];
+        save(); render(); $("newTask").focus();
+      };
+      ul.appendChild(li);
+    });
+
+    // the next empty line is where you write
+    const input = document.createElement("li");
+    input.className = "row input-row";
+    input.innerHTML = `<input type="checkbox" class="check blank" disabled aria-hidden="true" tabindex="-1"><label class="sr-only" for="newTask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">New task</label><input class="new-task" id="newTask" type="text" maxlength="140" autocomplete="off" placeholder="${items.length ? "add another…" : "write a task…"}"><span class="hint">press enter</span>`;
+    input.querySelector(".new-task").onkeydown = e => {
+      if (e.key !== "Enter") return;
+      const text = e.target.value.trim();
+      if (!text) return;
+      const t = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, done: false };
+      (data[key(selected)] ||= []).push(t);
+      freshId = t.id;
+      save(); render();
+      $("newTask").focus();
+    };
+    ul.appendChild(input);
+
+    // blank notepad lines below
+    for (let i = items.length + 1; i < MIN_LINES; i++) {
+      const li = document.createElement("li");
+      li.className = "row";
+      li.setAttribute("aria-hidden", "true");
+      li.innerHTML = `<span class="check blank" style="display:inline-block"></span>`;
+      ul.appendChild(li);
+    }
+  }
+
+  function render() { renderCalendar(); renderList(); }
+
+  $("prev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCalendar(); };
+  $("next").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCalendar(); };
+  $("todayBtn").onclick = () => { selected = new Date(today); view = new Date(today.getFullYear(), today.getMonth(), 1); render(); };
+
+  // If the page stays open past midnight, roll tasks forward to the new day.
+  function checkNewDay() {
+    const now = startOfDay();
+    if (+now === +today) return;
+    const wasOnToday = +selected === +today;
+    today = now;
+    rollOver();
+    if (wasOnToday) { selected = new Date(today); view = new Date(today.getFullYear(), today.getMonth(), 1); }
+    render();
+  }
+  setInterval(checkNewDay, 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkNewDay(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
